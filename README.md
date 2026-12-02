@@ -79,12 +79,14 @@ This project uses open-source models and **requires no proprietary paid APIs**.
 
 ### 4.1 Benchmark questions and images (needed for evaluation + inference)
 
-- Question metadata, options, and gold answers are pre-packaged in
-  `data/questions.jsonl` (170 questions, fixed seed 4207).
-- The 217 rendered dual-view images are hosted on Hugging Face:
+- The 217 rendered dual-view images are bundled in `data/views/`, so a
+  plain `git clone` already contains everything needed for evaluation and
+  inference; no download step is required.
+- The same images are also hosted on Hugging Face as an optional mirror:
   - Repository: <https://huggingface.co/datasets/Dooolan/DSAI4207_Project>
   - Archive: `scannet_images_170.tar.gz`
-- Automated download and unpack into `./data`:
+- To re-download and unpack them into `./data` (only needed if `data/views/`
+  is missing):
 
   ```bash
   bash scripts/download_data.sh
