@@ -8,3 +8,4 @@ scipy
 pyyaml
 requests
 tqdm
+pytest>=7.0
