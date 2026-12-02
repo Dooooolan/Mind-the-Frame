@@ -1,0 +1,19 @@
+# Qwen2-VL-7B-Instruct override for the multi-view benchmark.
+# Usage:
+#   PYTHONPATH=src python3 scripts/run_experiment.py \
+#       --config configs/qwen2vl.yaml --limit 5 --fresh
+#
+# The model is loaded lazily on the first call, so importing the package and
+# doing CPU-only dry runs does not touch the GPU.
+
+llm:
+  backend: qwen_vl
+  model: /path/to/Qwen2-VL-7B-Instruct
+  vision: true
+  device: cuda:0
+  dtype: bfloat16
+  max_new_tokens: 256
+  temperature: 0.0
+  seed: 4207
+  num_ctx: 32768
+  timeout_s: 600

@@ -1,0 +1,79 @@
+# Multi-view ScanNet benchmark configuration.
+# Every number that ends up in the report is traceable to this file.
+# The values below are the ones that produced the shipped benchmark
+# (170 questions from 40 scenes: 32 train + 8 val).
+
+data:
+  # Local ScanNet snapshot: annotations + test-frame scenes.
+  scannet_root: /path/to/ScanNet
+  # Labelled point clouds used to synthesise viewpoints (train/val splits).
+  pth_root: /path/to/ScanNet
+  source: auto            # auto | pth | mesh
+  splits: [train, val]
+  max_train_scenes: 32
+  max_val_scenes: 8
+  max_scenes: 40
+  per_room: 1             # avoid multiple captures of the same room
+  min_points: 150
+  scene_seed: 4207
+
+views:
+  width: 640
+  height: 480
+  fov_deg: 60.0
+  search_width: 320
+  search_height: 240
+  cameras_per_scene: 24
+  radius_quantile: 82.0
+  radius_scale: 0.55
+  eye_height: 1.55
+  target_height: 1.05
+  min_shared_objects: 4
+
+tasks:
+  per_scene:
+    frame_shift: 3
+    occlusion: 2
+    affordance: 2
+  seed: 4207
+  min_visible: 0.45
+  occlusion_hidden_max: 0.20
+  occlusion_occluder_min: 0.55
+  direction_min_sep_m: 0.55
+  direction_max_orthogonal_m: 0.55
+  support_tol_m: 0.15
+  max_questions: 320
+
+prompt:
+  max_objects_per_view: 14
+  bbox_decimals: 0
+  include_visibility: true
+
+llm:
+  backend: mock           # mock | ollama | openai | qwen_vl
+  model: Qwen/Qwen2-VL-7B-Instruct
+  host: http://127.0.0.1:11434
+  temperature: 0.0
+  seed: 4207
+  num_ctx: 16384
+  timeout_s: 600
+  vision: false           # text-only by default; qwen_vl sets this to true
+  api_model: gpt-4o-mini
+  mock_strategy: oracle   # oracle | random | first | uncertain (plumbing only)
+
+run:
+  data_dir: data
+  results_dir: results
+  split: all
+  conditions:
+    - single_view
+    - direct_multi
+    - cot
+    - ours
+    - ours_no_hint
+    - ours_no_cot
+    - ours_no_abstain
+  tasks: [frame_shift, occlusion, affordance]
+  limit: 0
+  resume: true
+  render_images: true

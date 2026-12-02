@@ -1,0 +1,21 @@
+# Copy this file to configs/local.yaml and edit the paths for your machine.
+# Use forward slashes (C:/data/...) or escaped backslashes on Windows.
+# Only the sections listed here override configs/default.yaml.
+
+data:
+  # ScanNet snapshot root containing scans/ and tasks/scannet_frames_test/
+  scannet_root: "/path/to/ScanNet"
+  # Processed point-cloud root containing train/ and val/ *.pth
+  pth_root: "/path/to/ScanNet"
+
+llm:
+  backend: qwen_vl
+  model: "/path/to/Qwen2-VL-7B-Instruct"
+  vision: true
+  # Windows/Linux NVIDIA: cuda:0.  No CUDA: cpu (7B is very slow).
+  device: "cuda:0"
+  # RTX 30/40/A100: bfloat16.  Older GPU: float16.  CPU: float32.
+  dtype: "bfloat16"
+  max_new_tokens: 256
+  temperature: 0.0
+  seed: 4207

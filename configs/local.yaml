@@ -1,0 +1,18 @@
+# Local machine overrides.  Copy from local.example.yaml and edit the paths.
+# The shipped results were produced with this backend on a single 24 GB GPU.
+
+data:
+  scannet_root: /path/to/ScanNet
+  pth_root: /path/to/ScanNet
+
+llm:
+  backend: qwen_vl
+  model: Qwen/Qwen2-VL-7B-Instruct   # HF id (auto-download) or a local path
+  vision: true
+  device: cuda:0          # no CUDA available: use cpu with dtype float32
+  dtype: bfloat16
+  max_new_tokens: 256
+  temperature: 0.0
+  seed: 4207
+  num_ctx: 32768
+  timeout_s: 600

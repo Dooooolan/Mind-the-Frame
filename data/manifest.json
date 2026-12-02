@@ -1,0 +1,1058 @@
+{
+  "created_at": "2026-12-01T03:21:57+0800",
+  "elapsed_seconds": 852.27,
+  "n_scenes": 40,
+  "n_questions": 170,
+  "n_images": 217,
+  "by_task": {
+    "frame_shift": 75,
+    "occlusion": 42,
+    "affordance": 53
+  },
+  "by_split": {
+    "train": 140,
+    "val": 30
+  },
+  "config": {
+    "data": {
+      "scannet_root": "/root/autodl-tmp/ScanNet",
+      "pth_root": "/root/autodl-tmp/ScanNet",
+      "source": "auto",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "max_scenes": 40,
+      "max_train_scenes": 32,
+      "max_val_scenes": 8,
+      "per_room": 1,
+      "min_points": 150,
+      "scene_seed": 4207
+    },
+    "views": {
+      "width": 640,
+      "height": 480,
+      "fov_deg": 60.0,
+      "search_width": 320,
+      "search_height": 240,
+      "cameras_per_scene": 24,
+      "radius_quantile": 82.0,
+      "radius_scale": 0.55,
+      "eye_height": 1.55,
+      "target_height": 1.05,
+      "min_shared_objects": 4
+    },
+    "tasks": {
+      "per_scene": {
+        "frame_shift": 3,
+        "occlusion": 2,
+        "affordance": 2
+      },
+      "seed": 4207,
+      "min_visible": 0.45,
+      "occlusion_hidden_max": 0.2,
+      "occlusion_occluder_min": 0.55,
+      "direction_min_sep_m": 0.55,
+      "direction_max_orthogonal_m": 0.55,
+      "support_tol_m": 0.15,
+      "max_questions": 320
+    },
+    "prompt": {
+      "max_objects_per_view": 14,
+      "bbox_decimals": 0,
+      "include_visibility": true
+    },
+    "llm": {
+      "backend": "qwen_vl",
+      "model": "/root/autodl-tmp/models/Qwen2-VL-7B-Instruct",
+      "host": "http://127.0.0.1:11434",
+      "temperature": 0.0,
+      "seed": 4207,
+      "num_ctx": 32768,
+      "timeout_s": 600,
+      "vision": true,
+      "api_model": "gpt-4o-mini",
+      "mock_strategy": "oracle",
+      "device": "cuda:0",
+      "dtype": "bfloat16",
+      "max_new_tokens": 256
+    },
+    "run": {
+      "data_dir": "data",
+      "results_dir": "results",
+      "split": "all",
+      "conditions": [
+        "single_view",
+        "direct_multi",
+        "cot",
+        "ours",
+        "ours_no_hint",
+        "ours_no_cot",
+        "ours_no_abstain"
+      ],
+      "tasks": [
+        "frame_shift",
+        "occlusion",
+        "affordance"
+      ],
+      "limit": 0,
+      "resume": true,
+      "render_images": true
+    }
+  },
+  "scenes": [
+    {
+      "scene_id": "scene0480_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 6,
+      "n_questions": 6,
+      "meta": {
+        "scene_id": "scene0480_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 92709,
+        "n_instances": 16,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "chair",
+          "curtain",
+          "object",
+          "otherfurniture",
+          "sofa",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0514_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 9,
+      "n_questions": 0,
+      "meta": {
+        "scene_id": "scene0514_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 166539,
+        "n_instances": 15,
+        "n_frames": 0,
+        "labels": [
+          "chair",
+          "door",
+          "object",
+          "otherfurniture",
+          "sofa",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0166_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 17,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0166_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 225624,
+        "n_instances": 47,
+        "n_frames": 0,
+        "labels": [
+          "bookshelf",
+          "cabinet",
+          "chair",
+          "desk",
+          "door",
+          "object",
+          "otherfurniture",
+          "picture",
+          "sofa",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0261_03_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 11,
+      "n_questions": 6,
+      "meta": {
+        "scene_id": "scene0261_03_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 112597,
+        "n_instances": 19,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "counter",
+          "door",
+          "object",
+          "otherfurniture",
+          "refrigerator",
+          "sink",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0320_01_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 12,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0320_01_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 170584,
+        "n_instances": 31,
+        "n_frames": 0,
+        "labels": [
+          "bookshelf",
+          "chair",
+          "desk",
+          "object",
+          "otherfurniture",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0301_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 6,
+      "n_questions": 0,
+      "meta": {
+        "scene_id": "scene0301_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 164177,
+        "n_instances": 28,
+        "n_frames": 0,
+        "labels": [
+          "curtain",
+          "object",
+          "otherfurniture",
+          "sofa",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0543_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 3,
+      "n_questions": 0,
+      "meta": {
+        "scene_id": "scene0543_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 59653,
+        "n_instances": 5,
+        "n_frames": 0,
+        "labels": [
+          "chair",
+          "object",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0359_01_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 7,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0359_01_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 58646,
+        "n_instances": 12,
+        "n_frames": 0,
+        "labels": [
+          "bed",
+          "bookshelf",
+          "chair",
+          "curtain",
+          "desk",
+          "door",
+          "object",
+          "otherfurniture",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0157_01_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 8,
+      "n_questions": 5,
+      "meta": {
+        "scene_id": "scene0157_01_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 53718,
+        "n_instances": 12,
+        "n_frames": 0,
+        "labels": [
+          "bed",
+          "chair",
+          "desk",
+          "door",
+          "object",
+          "otherfurniture",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0117_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 10,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0117_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 96711,
+        "n_instances": 39,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "chair",
+          "counter",
+          "door",
+          "object",
+          "otherfurniture",
+          "refrigerator",
+          "sink",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0078_01_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 5,
+      "n_questions": 4,
+      "meta": {
+        "scene_id": "scene0078_01_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 80085,
+        "n_instances": 11,
+        "n_frames": 0,
+        "labels": [
+          "bed",
+          "chair",
+          "desk",
+          "door",
+          "object",
+          "otherfurniture",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0358_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 14,
+      "n_questions": 6,
+      "meta": {
+        "scene_id": "scene0358_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 136013,
+        "n_instances": 19,
+        "n_frames": 0,
+        "labels": [
+          "chair",
+          "door",
+          "object",
+          "otherfurniture",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0375_02_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 7,
+      "n_questions": 3,
+      "meta": {
+        "scene_id": "scene0375_02_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 51845,
+        "n_instances": 21,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "door",
+          "object",
+          "otherfurniture",
+          "picture",
+          "sink",
+          "toilet"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0287_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 5,
+      "n_questions": 0,
+      "meta": {
+        "scene_id": "scene0287_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 95822,
+        "n_instances": 7,
+        "n_frames": 0,
+        "labels": [
+          "bed",
+          "chair",
+          "desk",
+          "door",
+          "otherfurniture",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0393_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 15,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0393_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 178306,
+        "n_instances": 28,
+        "n_frames": 0,
+        "labels": [
+          "bookshelf",
+          "chair",
+          "door",
+          "object",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0407_01_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 9,
+      "n_questions": 6,
+      "meta": {
+        "scene_id": "scene0407_01_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 112568,
+        "n_instances": 16,
+        "n_frames": 0,
+        "labels": [
+          "bookshelf",
+          "cabinet",
+          "chair",
+          "object",
+          "picture",
+          "sofa",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0605_01_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 2,
+      "n_questions": 0,
+      "meta": {
+        "scene_id": "scene0605_01_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 208365,
+        "n_instances": 21,
+        "n_frames": 0,
+        "labels": [
+          "door",
+          "object",
+          "otherfurniture"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0509_02_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 9,
+      "n_questions": 5,
+      "meta": {
+        "scene_id": "scene0509_02_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 37237,
+        "n_instances": 20,
+        "n_frames": 0,
+        "labels": [
+          "bathtub",
+          "cabinet",
+          "door",
+          "object",
+          "otherfurniture",
+          "picture",
+          "shower curtain",
+          "sink",
+          "toilet"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0288_01_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 16,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0288_01_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 155656,
+        "n_instances": 26,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "chair",
+          "counter",
+          "door",
+          "object",
+          "otherfurniture",
+          "refrigerator",
+          "sink",
+          "sofa",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0482_01_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 4,
+      "n_questions": 0,
+      "meta": {
+        "scene_id": "scene0482_01_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 84143,
+        "n_instances": 15,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "counter",
+          "object",
+          "otherfurniture"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0168_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 13,
+      "n_questions": 6,
+      "meta": {
+        "scene_id": "scene0168_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 213365,
+        "n_instances": 44,
+        "n_frames": 0,
+        "labels": [
+          "bookshelf",
+          "cabinet",
+          "chair",
+          "desk",
+          "door",
+          "object",
+          "otherfurniture",
+          "refrigerator",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0111_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 11,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0111_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 206082,
+        "n_instances": 39,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "door",
+          "object",
+          "otherfurniture",
+          "refrigerator",
+          "sink",
+          "sofa",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0672_01_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 12,
+      "n_questions": 5,
+      "meta": {
+        "scene_id": "scene0672_01_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 297496,
+        "n_instances": 25,
+        "n_frames": 0,
+        "labels": [
+          "bookshelf",
+          "chair",
+          "object",
+          "otherfurniture",
+          "picture",
+          "sofa",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0161_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 7,
+      "n_questions": 5,
+      "meta": {
+        "scene_id": "scene0161_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 38740,
+        "n_instances": 7,
+        "n_frames": 0,
+        "labels": [
+          "chair",
+          "door",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0156_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 16,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0156_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 125869,
+        "n_instances": 18,
+        "n_frames": 0,
+        "labels": [
+          "chair",
+          "door",
+          "object",
+          "otherfurniture",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0624_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 11,
+      "n_questions": 6,
+      "meta": {
+        "scene_id": "scene0624_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 196378,
+        "n_instances": 36,
+        "n_frames": 0,
+        "labels": [
+          "chair",
+          "desk",
+          "object",
+          "otherfurniture"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0325_01_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 12,
+      "n_questions": 1,
+      "meta": {
+        "scene_id": "scene0325_01_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 156062,
+        "n_instances": 30,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "chair",
+          "door",
+          "object",
+          "otherfurniture",
+          "sofa",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0502_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 3,
+      "n_questions": 0,
+      "meta": {
+        "scene_id": "scene0502_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 126510,
+        "n_instances": 13,
+        "n_frames": 0,
+        "labels": [
+          "chair",
+          "door",
+          "object",
+          "otherfurniture"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0570_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 7,
+      "n_questions": 4,
+      "meta": {
+        "scene_id": "scene0570_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 39815,
+        "n_instances": 15,
+        "n_frames": 0,
+        "labels": [
+          "bathtub",
+          "counter",
+          "door",
+          "object",
+          "otherfurniture",
+          "shower curtain",
+          "sink",
+          "toilet"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0666_02_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 6,
+      "n_questions": 2,
+      "meta": {
+        "scene_id": "scene0666_02_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 175010,
+        "n_instances": 11,
+        "n_frames": 0,
+        "labels": [
+          "bookshelf",
+          "chair",
+          "desk",
+          "object",
+          "otherfurniture",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0047_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 24,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0047_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 115277,
+        "n_instances": 31,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "chair",
+          "counter",
+          "door",
+          "object",
+          "otherfurniture",
+          "refrigerator",
+          "sink",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0335_00_inst_nostuff",
+      "split": "train",
+      "source": "pth",
+      "n_objects": 22,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0335_00_inst_nostuff",
+        "split": "train",
+        "source": "pth",
+        "n_points": 186085,
+        "n_instances": 53,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "chair",
+          "counter",
+          "curtain",
+          "door",
+          "object",
+          "picture",
+          "refrigerator",
+          "sink",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0095_00_inst_nostuff",
+      "split": "val",
+      "source": "pth",
+      "n_objects": 21,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0095_00_inst_nostuff",
+        "split": "val",
+        "source": "pth",
+        "n_points": 214895,
+        "n_instances": 45,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "chair",
+          "door",
+          "object",
+          "otherfurniture",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0599_00_inst_nostuff",
+      "split": "val",
+      "source": "pth",
+      "n_objects": 14,
+      "n_questions": 7,
+      "meta": {
+        "scene_id": "scene0599_00_inst_nostuff",
+        "split": "val",
+        "source": "pth",
+        "n_points": 141933,
+        "n_instances": 20,
+        "n_frames": 0,
+        "labels": [
+          "chair",
+          "door",
+          "object",
+          "otherfurniture",
+          "table",
+          "window"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0435_00_inst_nostuff",
+      "split": "val",
+      "source": "pth",
+      "n_objects": 20,
+      "n_questions": 5,
+      "meta": {
+        "scene_id": "scene0435_00_inst_nostuff",
+        "split": "val",
+        "source": "pth",
+        "n_points": 254998,
+        "n_instances": 46,
+        "n_frames": 0,
+        "labels": [
+          "bathtub",
+          "bed",
+          "cabinet",
+          "chair",
+          "curtain",
+          "desk",
+          "door",
+          "object",
+          "otherfurniture",
+          "picture",
+          "refrigerator",
+          "shower curtain",
+          "sink",
+          "toilet"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0574_00_inst_nostuff",
+      "split": "val",
+      "source": "pth",
+      "n_objects": 5,
+      "n_questions": 0,
+      "meta": {
+        "scene_id": "scene0574_00_inst_nostuff",
+        "split": "val",
+        "source": "pth",
+        "n_points": 55521,
+        "n_instances": 22,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "door",
+          "object",
+          "otherfurniture",
+          "sink"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0609_02_inst_nostuff",
+      "split": "val",
+      "source": "pth",
+      "n_objects": 17,
+      "n_questions": 6,
+      "meta": {
+        "scene_id": "scene0609_02_inst_nostuff",
+        "split": "val",
+        "source": "pth",
+        "n_points": 134987,
+        "n_instances": 18,
+        "n_frames": 0,
+        "labels": [
+          "chair",
+          "otherfurniture",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0574_02_inst_nostuff",
+      "split": "val",
+      "source": "pth",
+      "n_objects": 6,
+      "n_questions": 1,
+      "meta": {
+        "scene_id": "scene0574_02_inst_nostuff",
+        "split": "val",
+        "source": "pth",
+        "n_points": 62475,
+        "n_instances": 23,
+        "n_frames": 0,
+        "labels": [
+          "cabinet",
+          "door",
+          "object",
+          "otherfurniture",
+          "sink",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0701_01_inst_nostuff",
+      "split": "val",
+      "source": "pth",
+      "n_objects": 3,
+      "n_questions": 0,
+      "meta": {
+        "scene_id": "scene0701_01_inst_nostuff",
+        "split": "val",
+        "source": "pth",
+        "n_points": 77206,
+        "n_instances": 4,
+        "n_frames": 0,
+        "labels": [
+          "object",
+          "sofa",
+          "table"
+        ]
+      }
+    },
+    {
+      "scene_id": "scene0559_01_inst_nostuff",
+      "split": "val",
+      "source": "pth",
+      "n_objects": 5,
+      "n_questions": 4,
+      "meta": {
+        "scene_id": "scene0559_01_inst_nostuff",
+        "split": "val",
+        "source": "pth",
+        "n_points": 81654,
+        "n_instances": 11,
+        "n_frames": 0,
+        "labels": [
+          "door",
+          "object",
+          "otherfurniture",
+          "sofa",
+          "table"
+        ]
+      }
+    }
+  ]
+}
